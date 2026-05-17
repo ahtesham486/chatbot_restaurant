@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+model_cache/
+qdrant_db/
+restaurant_orders.db
+qr*.png
+*.db

@@ -1,0 +1,10 @@
+.env
+__pycache__
+*.pyc
+*.pyo
+.git
+.gitignore
+model_cache
+qdrant_db
+restaurant_orders.db
+qr*.png

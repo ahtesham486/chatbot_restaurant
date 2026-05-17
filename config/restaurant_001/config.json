@@ -1,0 +1,75 @@
+{
+  "id": "restaurant_001",
+  "name": "The Golden Fork",
+  "tagline": "Modern British-American Cuisine",
+  "currency": "£",
+  "currency_code": "GBP",
+  "phone": "+44 20 7946 0123",
+  "whatsapp_display": "+44 20 7946 0123",
+  "email": "hello@goldenfork.co.uk",
+  "website": "www.goldenfork.co.uk",
+  "address": {
+    "street": "42 King Street",
+    "city": "London",
+    "postcode": "W1K 2HQ",
+    "country": "United Kingdom",
+    "maps_link": "https://maps.google.com/?q=42+King+Street+London"
+  },
+  "hours": {
+    "monday":    { "open": "11:30", "close": "22:30", "note": "" },
+    "tuesday":   { "open": "11:30", "close": "22:30", "note": "" },
+    "wednesday": { "open": "11:30", "close": "22:30", "note": "" },
+    "thursday":  { "open": "11:30", "close": "23:00", "note": "" },
+    "friday":    { "open": "11:30", "close": "23:30", "note": "" },
+    "saturday":  { "open": "10:00", "close": "23:30", "note": "Brunch from 10am" },
+    "sunday":    { "open": "10:00", "close": "22:00", "note": "Brunch from 10am" },
+    "kitchen_closes_30min_before_closing": true
+  },
+  "seating": {
+    "total_capacity": 80,
+    "indoor_tables": 16,
+    "outdoor_tables": 6,
+    "private_dining_room": true,
+    "private_dining_capacity": 20,
+    "max_party_size": 12,
+    "booking_required_for": 6,
+    "walk_ins_welcome": true
+  },
+  "ordering": {
+    "dine_in": true,
+    "takeaway": true,
+    "delivery": false,
+    "delivery_note": "We use Deliveroo and Uber Eats for delivery",
+    "min_order_dine_in": 0,
+    "min_order_takeaway": 15.0,
+    "estimated_wait_dine_in": "15-20 mins",
+    "estimated_wait_takeaway": "20-30 mins"
+  },
+  "payment": {
+    "cash": true,
+    "card": true,
+    "contactless": true,
+    "service_charge": 12.5,
+    "service_charge_note": "12.5% discretionary service charge added to all bills"
+  },
+  "dietary": {
+    "vegetarian_options": true,
+    "vegan_options": true,
+    "gluten_free_options": true,
+    "halal": false,
+    "kosher": false,
+    "allergen_info_available": true,
+    "allergen_note": "Please inform your server of any allergies. Full allergen menu available on request."
+  },
+  "social": {
+    "instagram": "@goldenfork_london",
+    "facebook": "GoldenForkLondon"
+  },
+  "bot_config": {
+    "language": "en-GB",
+    "tone": "friendly_professional",
+    "response_style": "concise",
+    "emoji_allowed": true,
+    "max_response_length": 800
+  }
+}
