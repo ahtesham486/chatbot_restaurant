@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  # ─── WAHA: WhatsApp HTTP API ────────────────────────────────
+  waha:
+    image: devlikeapro/waha
+    container_name: waha
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - WAHA_API_KEY=admin123
+      - WAHA_DASHBOARD_USERNAME=admin
+      - WAHA_DASHBOARD_PASSWORD=admin123
+    volumes:
+      - waha_sessions:/app/.waha/sessions
+    networks:
+      - botnet
+
+  # ─── Python Bot: FastAPI + RAG + Groq ───────────────────────
+  bot:
+    build: .
+    container_name: chatbot
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - WAHA_URL=http://waha:3000
+      - WAHA_SESSION=default
+      - WAHA_API_KEY=admin123
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - DEFAULT_RESTAURANT_ID=restaurant_001
+      - PORT=8000
+      - LOG_LEVEL=INFO
+    volumes:
+      - qdrant_data:/app/qdrant_db
+      - bot_data:/app/data
+    depends_on:
+      - waha
+    networks:
+      - botnet
+
+volumes:
+  waha_sessions:
+  qdrant_data:
+  bot_data:
+
+networks:
+  botnet:
+    driver: bridge
